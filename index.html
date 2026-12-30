@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北海道冬日纪行 · 2027 8天7晚行程册</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- 日式单行页眉导航：桌面端紧凑单行，滚屏保持清晰分隔 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand-wordmark" href="#flights" aria-label="返回机票与总览首页">
+        <span class="brand-seal" aria-hidden="true">雪</span>
+        <span class="brand-name">北海道冬日纪行</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="行程页面导航"></nav>
+
+      <div class="header-tools">
+        <button class="nav-config-trigger" id="openMapConfigBtn" type="button">
+          地图设置
+        </button>
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">
+          行程目录
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端抽屉菜单 -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-nav-list" id="mobileNavList" aria-label="移动端行程导航"></nav>
+    </div>
+  </header>
+
+  <!-- 主内容舞台：打开即直达机票总览或当日地图与行程 -->
+  <main class="main-wrap">
+    <div class="page-sheet" id="pageContainer"></div>
+    <nav class="pager-bar" id="pagerBar" aria-label="前后页切换"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>2027.01.16 – 01.23 北海道冬季行程手册</span>
+      <span id="apiKeyStatusText">谷歌地图：免 Key 预览模式</span>
+    </div>
+  </footer>
+
+  <!-- Google Maps Embed API Key 配置弹窗 -->
+  <div class="modal-overlay" id="configModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
+      <div class="modal-head">
+        <h2 id="configModalTitle">配置 Google Maps Embed API Key</h2>
+        <button class="modal-close" id="closeConfigModal" type="button" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          未填写 Key 时，每页顶部可预览路段并一键直达 Google Maps 实时通勤导航。
+          填入免费的 Google Maps Embed API Key 后，顶部地图将直接内嵌渲染官方蓝线换乘路线与实时距离耗时。
+        </p>
+        <label class="field-label" for="apiKeyInput">API Key</label>
+        <input
+          id="apiKeyInput"
+          class="field-input"
+          type="text"
+          placeholder="AIzaSy...（留空则恢复免 Key 模式）"
+          autocomplete="off"
+        />
+        <p class="field-note">仅保存在当前浏览器本地，或写入 js/config.js 后部署生效。</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-secondary" id="clearApiKeyBtn" type="button">恢复免 Key</button>
+        <button class="btn-primary" id="saveApiKeyBtn" type="button">保存并刷新地图</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/trip-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
